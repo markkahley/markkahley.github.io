@@ -1,140 +1,339 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Mark Kahley, aerospace engineering student at Texas A&amp;M. Rocket design and flight testing, flight simulation, and propulsion analysis.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mark Kahley Portfolio</title>
+<meta name="claude:search" content="Personal engineering portfolio website for an aerospace engineering student. Visitors read about rocket team experience, flight simulation, finite element analysis, model rocket, and propulsion projects, with figures that open full size. Warm off-white pages with maroon accents and a wide bold wordmark, like a resume site or personal homepage.">
+<meta name="description" content="Mark Kahley, aerospace engineering student at Texas A&amp;M. Flight simulation, finite element analysis, rocket design and flight testing, and propulsion analysis.">
 <meta property="og:title" content="Mark Kahley, Aerospace Engineering">
-<meta property="og:description" content="Rocket design and flight testing, flight simulation, and propulsion analysis. Texas A&amp;M Aerospace Engineering, Class of 2028.">
+<meta property="og:description" content="Flight simulation, finite element analysis, rocket design and flight testing. Texas A&amp;M Aerospace Engineering, Class of 2028.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2c5 6 7 12 7 20H9c0-8 2-14 7-20z' fill='%23500001'/%3E%3Cpath d='M9 21l-5 8h5zm14 0l5 8h-5z' fill='%231b1a1f'/%3E%3C/svg%3E">
-<!--ARTIFACT-START-->
-<title>Mark Kahley Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&amp;display=swap">
 <style>
-/* Layout: one loud element, a drafting sheet of Plus Ultra 1.0 with balloon callouts,
-   parts list and title block; below it, quiet long-form case studies with a sticky data column.
-   Identity follows the business card: warm card stock, near-black ink, Aggie maroon,
-   Archivo in a wide caps wordmark with a plain grotesque for everything else. */
+/* Identity follows the business card: warm card stock, near-black ink, Aggie maroon,
+   Archivo in a wide caps wordmark with a plain grotesque for everything else.
+   Layout: intro, then experience as case studies, then projects with a sticky data column. Light only. */
 :root {
-  --paper: #f9f8f4;       /* card stock */
-  --sheet: #fdfcfa;       /* drawing sheet and raised surfaces */
-  --ink: #1b1a1f;         /* card name ink */
-  --ink-2: #57565c;       /* card secondary grey */
-  --rule: #dcd8cf;        /* warm hairlines */
-  --accent: #500001;      /* Texas A&M maroon, from the card */
-  --accent-wash: #f3e9e7;
-  --plate: #ffffff;       /* figure plates match the white plot backgrounds */
-  --dot: #1b1a1f;         /* callout dots sit on the render, so they keep one color in both themes */
-  --dot-ring: #ffffff;
-  --band: #500001;        /* maroon band, the card's back side */
-  --on-band: #f9f8f4;
-  --on-band-2: #dcbfbd;
-  --band-rule: #7a2a2b;
-
-  --f-display: "Archivo", "Helvetica Neue", Arial, system-ui, sans-serif;
-  --f-body: "Archivo", "Helvetica Neue", Arial, system-ui, sans-serif;
-  --f-data: "Archivo", "Helvetica Neue", Arial, system-ui, sans-serif;
-
-  --wrap: 72rem;
-  --gutter: clamp(16px, 4vw, 40px);
-  --bar-h: 3.5rem;
+  color-scheme: light;
+  --paper: #f9f8f4; --sheet: #fdfcfa; --ink: #1b1a1f; --ink-2: #57565c; --rule: #dcd8cf;
+  --accent: #500001; --accent-wash: #f3e9e7; --plate: #ffffff;
+  --band: #500001; --on-band: #f9f8f4; --on-band-2: #dcbfbd; --band-rule: #7a2a2b;
+  --f: "Archivo", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --wrap: 72rem; --gutter: clamp(16px, 4vw, 40px); --bar-h: 3.5rem;
 }
-/* Light only: the site always matches the card stock, whatever the viewer's theme. */
-:root, :root[data-theme="dark"] { color-scheme: light; }
-
+:root[data-theme="dark"], :root[data-theme="light"] { color-scheme: light; }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding-top: calc(var(--bar-h) + 1rem); -webkit-text-size-adjust: 100%; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--f-body);
-  font-size: 1.03rem;
-  line-height: 1.6;
-  font-stretch: 100%;
-}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--f); font-size: 1.03rem; line-height: 1.6; overflow-x: clip; }
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--accent); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-h1, h2, h3, h4 { font-family: var(--f-display); text-wrap: balance; margin: 0; line-height: 1.15; font-weight: 700; }
+h1, h2, h3, h4 { text-wrap: balance; margin: 0; line-height: 1.15; font-weight: 700; }
 p { margin: 0; }
 sub { font-size: 0.7em; }
-
 .wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
+</style>
+</head>
+<body>
 
-/* ---------- top bar ---------- */
-.bar {
-  position: sticky;
-  top: env(safe-area-inset-top, 0px);
-  z-index: 20;
-  background: color-mix(in srgb, var(--paper) 90%, transparent);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--rule);
-}
+<style>
+.bar { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--paper) 92%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); }
 .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: var(--bar-h); }
-.bar .who { font-family: var(--f-display); font-weight: 800; font-stretch: 125%; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.9rem; color: var(--ink); text-decoration: none; white-space: nowrap; }
-.bar nav { display: flex; gap: clamp(0.9rem, 2.5vw, 1.75rem); font-family: var(--f-display); font-size: 0.875rem; }
+.bar .who { font-weight: 800; font-stretch: 125%; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.9rem; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.bar nav { display: flex; gap: clamp(0.9rem, 2.5vw, 1.75rem); font-size: 0.875rem; }
 .bar nav a { color: var(--ink-2); text-decoration: none; white-space: nowrap; }
 .bar nav a:hover { color: var(--ink); }
 @media (max-width: 560px) { .bar .who { display: none; } .bar .wrap { justify-content: center; } }
+</style>
+<header class="bar">
+  <div class="wrap">
+    <a class="who" href="#top">Mark Kahley</a>
+    <nav aria-label="Sections">
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#background">Background</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
 
-/* ---------- hero ---------- */
+<main id="top">
+<style>
 .hero { padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(2.5rem, 5vw, 4rem); }
 .hero h1 { font-size: clamp(2.1rem, 6.4vw, 4.3rem); font-weight: 800; font-stretch: 125%; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1; }
-.hero .lede { margin-top: 1.1rem; font-size: clamp(1.15rem, 2.1vw, 1.4rem); line-height: 1.42; max-width: 36ch; }
-.card-rule { display: block; width: 5.5rem; height: 3px; background: var(--accent); margin-top: 1.6rem; }
+.hero .lede { margin-top: 1.1rem; font-size: clamp(1.15rem, 2.1vw, 1.4rem); line-height: 1.42; max-width: 38ch; }
 .hero .facts { margin-top: 0.9rem; color: var(--ink-2); max-width: 60ch; }
+.card-rule { display: block; width: 5.5rem; height: 3px; background: var(--accent); margin-top: 1.6rem; }
 .hero-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(1.5rem, 5vw, 4rem); align-items: center; }
 .hero-text { min-width: 0; }
 .headshot { width: clamp(11rem, 20vw, 15.5rem); max-width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border: 1.5px solid var(--ink); padding: 5px; background: var(--sheet); }
-@media (max-width: 640px) {
-  .hero-top { grid-template-columns: 1fr; }
-  .headshot { order: -1; width: 8.5rem; }
-}
+@media (max-width: 640px) { .hero-top { grid-template-columns: 1fr; } .headshot { order: -1; width: 8.5rem; } }
 .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.4rem; }
-.btn {
-  display: inline-flex; align-items: center; gap: 0.5rem;
-  font-family: var(--f-display); font-size: 0.9rem; font-weight: 700;
-  padding: 0.65rem 1.05rem; border: 1.5px solid var(--ink); border-radius: 3px;
-  color: var(--ink); background: transparent; text-decoration: none; cursor: pointer;
-  transition: background-color .15s, color .15s, border-color .15s;
-}
+.btn { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--f); font-size: 0.9rem; font-weight: 700; padding: 0.6rem 1.05rem; border: 1.5px solid var(--ink); border-radius: 3px; color: var(--ink); background: transparent; text-decoration: none; cursor: pointer; transition: background-color .15s, color .15s, border-color .15s; }
 .btn:hover { background: var(--ink); color: var(--paper); }
 .btn.primary { background: var(--band); border-color: var(--band); color: var(--on-band); }
-.btn.primary:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.btn.primary:hover { background: var(--ink); border-color: var(--ink); }
+</style>
+  <section class="hero">
+    <div class="wrap hero-top">
+      <div class="hero-text">
+        <h1>Mark Kahley</h1>
+        <p class="lede">Aerospace engineering student at Texas A&amp;M. I lead the Dynamics subteam on TAMU RED's Icarus rocket and write the flight simulations that predict how rockets fly.</p>
+        <p class="facts">B.S. Aerospace Engineering with a minor in Mathematics, Class of 2028. 3.84 GPA, Engineering Honors. U.S. citizen. Looking for a summer 2027 internship or fall 2027 co-op in aerospace.</p>
+        <span class="card-rule" aria-hidden="true"></span>
+        <div class="actions">
+          <a class="btn primary" href="mailto:mark.a.kahley@gmail.com">Email me</a>
+          <a class="btn" href="Mark_Kahley_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+          <a class="btn" href="https://www.linkedin.com/in/mark-kahley" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <img class="headshot" src="images/mark-kahley-headshot.jpg" width="640" height="800" alt="Headshot of Mark Kahley">
+    </div>
+  </section>
 
-/* ---------- the drafting sheet ---------- */
-.sheet { margin-top: clamp(2.25rem, 5vw, 3.25rem); background: var(--sheet); border: 1.5px solid var(--ink); padding: 5px; }
-.sheet-inner { border: 1px solid var(--ink); padding: clamp(14px, 3vw, 30px); font-family: var(--f-display); }
-.drawing { position: relative; width: 100%; max-width: 100%; aspect-ratio: 1640 / 620; }
+<style>
+.section { padding-block: clamp(3rem, 7vw, 5rem); border-top: 1px solid var(--rule); }
+.section-head { margin-bottom: clamp(1.75rem, 4vw, 2.75rem); display: grid; gap: 0.55rem; }
+.section-head h2 { font-size: clamp(2.1rem, 4.6vw, 3rem); font-weight: 800; font-stretch: 125%; }
+.section-head p { color: var(--ink-2); max-width: 62ch; }
+.role { color: var(--ink-2); margin-top: 0.4rem; }
+.prose { max-width: 66ch; }
+.prose > * + * { margin-top: 0.9rem; }
+ul.points { margin: 0; padding-left: 1.15rem; display: grid; gap: 0.6rem; }
+ul.points li::marker { color: var(--accent); }
+ul.points strong { font-weight: 600; }
+h4 { font-size: 1.05rem; margin-bottom: 0.6rem; }
+.note { font-size: 0.86rem; color: var(--ink-2); line-height: 1.5; }
+
+.spec { width: 100%; border-collapse: collapse; border: 1px solid var(--ink); background: var(--sheet); }
+.spec caption { caption-side: top; text-align: left; font-size: 0.8rem; color: var(--ink-2); padding-bottom: 0.4rem; }
+.spec th, .spec td { padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: baseline; }
+.spec tr:last-child th, .spec tr:last-child td { border-bottom: 0; }
+.spec th { font-weight: 400; font-size: 0.82rem; color: var(--ink-2); }
+.spec td { font-weight: 700; font-size: 0.95rem; }
+.spec thead th { border-bottom: 1px solid var(--ink); font-size: 0.78rem; }
+.spec td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; font-stretch: 112%; }
+.spec tr.key { background: var(--accent-wash); }
+.spec tr.key td { color: var(--accent); }
+.scroll { overflow-x: auto; }
+
+figure { margin: 0; min-width: 0; display: grid; gap: 0.5rem; align-content: start; }
+.figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 0; }
+.figs.stack { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 520px) { .figs { grid-template-columns: minmax(0, 1fr); } }
+.plate { display: block; width: 100%; padding: 0.6rem; margin: 0; background: var(--plate); border: 1px solid var(--rule); border-radius: 2px; cursor: zoom-in; font: inherit; color: inherit; }
+.plate img { width: 100%; }
+.plate.photo { padding: 0; overflow: hidden; }
+.plate:hover { border-color: var(--ink-2); }
+figcaption { font-size: 0.86rem; line-height: 1.45; color: var(--ink-2); }
+figcaption b { color: var(--ink); font-weight: 700; margin-right: 0.3em; }
+
+.job + .job { margin-top: clamp(3.5rem, 8vw, 5.5rem); padding-top: clamp(3.5rem, 8vw, 5.5rem); border-top: 1px dashed var(--rule); }
+.job-head h3 { font-size: clamp(1.45rem, 2.8vw, 1.85rem); font-weight: 800; font-stretch: 112%; }
+.job-top { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; margin-top: 1.6rem; }
+@media (max-width: 860px) { .job-top { grid-template-columns: 1fr; } }
+
+.case { margin-top: clamp(2.5rem, 5vw, 3.5rem); background: var(--sheet); border: 1.5px solid var(--ink); padding: 5px; }
+.case-inner { border: 1px solid var(--ink); padding: clamp(16px, 3vw, 32px); display: grid; gap: clamp(1.75rem, 3.5vw, 2.5rem); }
+.case-head { display: grid; gap: 0.35rem; }
+.case-head h3 { font-size: clamp(1.3rem, 2.6vw, 1.7rem); font-weight: 800; font-stretch: 112%; }
+.case-head .lead { font-size: 1.15rem; line-height: 1.5; max-width: 62ch; margin-top: 0.4rem; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--ink); }
+.stats div { padding: 0.6rem 0.8rem 0.7rem; border-right: 1px solid var(--rule); }
+.stats div:last-child { border-right: 0; }
+.stats span { display: block; font-size: 0.75rem; color: var(--ink-2); }
+.stats strong { display: block; font-size: clamp(1.25rem, 2.6vw, 1.7rem); font-weight: 800; font-stretch: 112%; font-variant-numeric: tabular-nums; line-height: 1.2; }
+@media (max-width: 640px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .stats div:nth-child(2) { border-right: 0; } .stats div:nth-child(-n+2) { border-bottom: 1px solid var(--rule); } }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 3.5vw, 2.5rem); align-items: start; }
+@media (max-width: 860px) { .pair { grid-template-columns: 1fr; } }
+</style>
+  <section class="section" id="experience">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Experience</h2>
+      </div>
+
+      <article class="job" id="red">
+        <header class="job-head">
+          <h3>Texas A&amp;M Rocket Engine Design (RED)</h3>
+          <p class="role">Dynamics Subteam Lead, previously Forebody Team Member. Sep 2026 to present.</p>
+        </header>
+        <div class="job-top">
+          <ul class="points prose">
+            <li>I lead the Dynamics subteam and am the responsible engineer for in-house trajectory simulation on Icarus.</li>
+            <li>I built a 6-DOF trajectory simulator from scratch in Python, with quaternion rigid-body dynamics, RK4 integration, and RASAero II aerodynamic tables, coupled directly to the rocket's engine model.</li>
+            <li>I took ownership of the team's transient N<sub>2</sub>O/ethanol engine model, cut its solver time per step about 565×, and added a Dyer two-phase injector model, pressure thrust, and vapor tail-off.</li>
+            <li>I cross-validated the simulator against OpenRocket and RASAero II and presented the comparison at Icarus's Critical Design Review. Across both engine models, apogee stays within 3.5% of RASAero II and 6% of OpenRocket.</li>
+            <li>I designed a parallelized trade-study API that cuts study setup to minutes. Teammates built fill-condition and engine-tuning optimizers on it, and I used it for the nozzle expansion-ratio study.</li>
+            <li>Within two weeks of joining, I led an airframe diameter trade study that drove the team's adoption of a 7.5 in airframe.</li>
+          </ul>
+          <table class="spec">
+            <caption>Icarus liquid launch vehicle</caption>
+            <tbody>
+              <tr><th scope="row">Propulsion</th><td>Pressure-fed N<sub>2</sub>O / ethanol bipropellant</td></tr>
+              <tr><th scope="row">Competition</th><td>TCPF FAR challenge</td></tr>
+              <tr><th scope="row">Target apogee</th><td>85,000 ft, supersonic</td></tr>
+              <tr><th scope="row">Airframe</th><td>7.5 in diameter</td></tr>
+              <tr class="key"><th scope="row">My role</th><td>Dynamics subteam lead</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="case" id="mark6dofsim">
+          <div class="case-inner">
+            <header class="case-head">
+              <h3>Mark6DofSim: 6-DOF flight simulator and coupled engine model</h3>
+              <p class="role">Oct 2026 to present. Python, NumPy, SciPy, PyYAML, Git.</p>
+              <p class="lead">A first-principles 6-DOF simulator for Icarus, about 100 commits so far. It flies the rocket on the team's transient engine model instead of the solid-motor approximation that OpenRocket and RASAero II use.</p>
+            </header>
+
+            <div>
+              <div class="stats">
+                <div><span>Apogee</span><strong>~115,700 ft</strong></div>
+                <div><span>Max Mach</span><strong>~2.5</strong></div>
+                <div><span>Max speed</span><strong>~2,590 ft/s</strong></div>
+                <div><span>Time to apogee</span><strong>~96 s</strong></div>
+              </div>
+              <p class="note" style="margin-top:0.5rem">Current design estimates from November 2026 inputs, with no wind. Not final.</p>
+            </div>
+
+            <figure>
+              <button class="plate" type="button" data-zoom="images/sim6dof-flight.png" data-caption="Flight dashboard for the current design inputs: altitude, speed, Mach number, total angle of attack, nose tilt, and trajectory.">
+                <img src="images/sim6dof-flight.png" width="2000" height="1067" alt="Six plots from the 6-DOF simulation: altitude rising to about 35 km, speed and Mach peaking at burnout near 25 seconds, angle of attack and nose tilt growing near apogee, and altitude versus downrange distance" loading="lazy">
+              </button>
+              <figcaption><b>Fig. 1</b>Flight dashboard for the current design inputs, with rail exit, burnout, and apogee marked.</figcaption>
+            </figure>
+
+            <div class="pair">
+              <figure>
+                <button class="plate" type="button" data-zoom="images/sim6dof-architecture.png" data-caption="Simulator architecture: the engine is solved once, then an RK4 time loop updates mass properties, atmosphere, aerodynamics and thrust, and forces and moments until apogee.">
+                  <img src="images/sim6dof-architecture.png" width="960" height="720" alt="Block diagram of the simulator: engine and launch inputs feed a one-time engine solve and setup, then an RK4 loop runs mass properties, atmosphere and wind, aero and thrust, forces and moments, and the RK4 step until apogee" loading="lazy">
+                </button>
+                <figcaption><b>Fig. 2</b>Simulator architecture.</figcaption>
+              </figure>
+              <div class="prose">
+                <h4>How it's built</h4>
+                <ul class="points">
+                  <li><strong>Flight dynamics.</strong> A 13-element state: position and velocity, attitude quaternion, and body rates. Newton's second law with inverse-square gravity, and Euler's equation with the gyroscopic term. The RK4 integrator and quaternion library are hand-written.</li>
+                  <li><strong>Aerodynamics and environment.</strong> RASAero II coefficient tables interpolated in Mach and angle of attack. Normal force is extrapolated past the table edge instead of clamped, so restoring force isn't understated. US Standard Atmosphere 1976 with a launch-day temperature offset.</li>
+                  <li><strong>Mass properties.</strong> Mass, CG, and inertias change over time from the actual propellant histories, with a rail-constrained launch phase.</li>
+                  <li><strong>Engine model.</strong> I cut solver time per step from about 65 s to 0.115 s with a once-per-step choke-point search and a warm-started chamber-pressure iteration. I moved its inputs into one YAML config and verified the refactor bit-exact against a baseline.</li>
+                </ul>
+              </div>
+            </div>
+
+            <figure>
+              <button class="plate" type="button" data-zoom="images/sim6dof-comparison.png" data-caption="Three simulators, each flying two engine thrust curves: Mark6DofSim, OpenRocket, and RASAero II.">
+                <img src="images/sim6dof-comparison.png" width="2000" height="1357" alt="Comparison of Mark6DofSim, OpenRocket, and RASAero II on two thrust curves: altitude and speed over time, with apogee and max speed summaries" loading="lazy">
+              </button>
+              <figcaption><b>Fig. 3</b>Three simulators flying two engine thrust curves. The OpenRocket runs used an earlier vehicle iteration with slightly less mass.</figcaption>
+            </figure>
+
+            <div class="pair">
+              <div class="prose">
+                <h4>Verification</h4>
+                <div class="scroll">
+                  <table class="spec">
+                    <thead><tr><th scope="col">Check</th><th scope="col">Mark6DofSim</th><th scope="col">Reference</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">Pitch/yaw inertia over burn</th><td>within 0.005 kg·m²</td><td>OpenRocket</td></tr>
+                      <tr><th scope="row">Rail exit time</th><td class="num">0.740 s</td><td>0.745 s, OpenRocket</td></tr>
+                      <tr><th scope="row">Vertical no-aero burn</th><td>within 1 m/s</td><td>Rocket equation</td></tr>
+                      <tr class="key"><th scope="row">Apogee, same engine</th><td class="num">115,705 ft</td><td>118,462 ft, RASAero II (−2.3%)</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="note">RK4 is checked against an exact analytical solution, and every module has built-in unit tests. Not yet validated against hot-fire or flight data.</p>
+              </div>
+              <div class="prose">
+                <h4>What the comparison showed</h4>
+                <p>OpenRocket and RASAero II infer propellant mass from the impulse delivered, assuming constant Isp. A blowdown engine's Isp is highest early and drops late, and its vapor tail-off sheds mass with little thrust. So those tools make the rocket look lighter mid-burn, which gives an optimistic apogee and a shifted CG. Mark6DofSim uses the solver's actual mass flow and tracks stability margin in flight to capture the CG effect.</p>
+              </div>
+            </div>
+
+            <div class="pair">
+              <figure>
+                <button class="plate" type="button" data-zoom="images/sim6dof-nozzle.png" data-caption="Apogee versus nozzle exit diameter, with the engine and flight re-run for each case, and the minimum exit-to-ambient pressure ratio against the separation limit.">
+                  <img src="images/sim6dof-nozzle.png" width="1600" height="1400" alt="Apogee versus nozzle exit diameter, peaking at 116,077 feet at 4.79 inches, with a lower plot of exit pressure ratio staying above the separation limit until about 6.4 inches" loading="lazy">
+                </button>
+                <figcaption><b>Fig. 4</b>Nozzle exit diameter sweep.</figcaption>
+              </figure>
+              <div class="prose">
+                <h4>Nozzle sizing study</h4>
+                <p>I swept nozzle exit diameter, re-running the engine and the full flight for each case. Apogee peaked at 4.79 in (expansion ratio about 4.3) and stayed within 300 ft of best from about 4.65 to 5.07 in, with exit pressure above the separation limit out to about 6.4 in.</p>
+                <p>That showed the nozzle engineer that apogee is insensitive to exit diameter near the optimum, so cost and thermal loads could drive the final design.</p>
+                <h4 style="margin-top:1.4rem">Next</h4>
+                <p>Two-tank draining propellant CG, drogue and main recovery, then pitch damping once CFD data arrives in early 2027, wind, and Monte Carlo dispersion.</p>
+              </div>
+            </div>
+
+            <p class="note">Original engine solver by a teammate. Injector and feed-line values from the injector and fluids engineers. Fill procedure, cold-gas venting, the faster chamber-pressure solver, and the optimizers by the team lead.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="job" id="seds">
+        <header class="job-head">
+          <h3>Students for the Exploration and Development of Space (SEDS)</h3>
+          <p class="role">Officer, Student Astronaut Corps Coordinator. Apr 2026 to present.</p>
+        </header>
+        <div class="job-top">
+          <ul class="points prose">
+            <li>I conceived and lead the Student Astronaut Corps, a semester-long rocketry program for 20+ underclassmen. I plan the curriculum, build schedule, and launches, and guide members from design through fabrication and flight.</li>
+            <li>As a new member I lectured the chapter on the commercial space industry, and was selected as an officer within four months.</li>
+          </ul>
+          <figure>
+            <button class="plate photo" type="button" data-zoom="images/sac-group.jpg" data-caption="Student Astronaut Corps members with their rockets.">
+              <img src="images/sac-group.jpg" width="1800" height="799" alt="About twenty Student Astronaut Corps members standing in a classroom, each holding a model rocket" loading="lazy">
+            </button>
+            <figcaption><b>Fig. 5</b>Student Astronaut Corps members with their rockets.</figcaption>
+          </figure>
+        </div>
+      </article>
+    </div>
+  </section>
+
+<style>
+.project + .project { margin-top: clamp(3.5rem, 8vw, 5.5rem); padding-top: clamp(3.5rem, 8vw, 5.5rem); border-top: 1px dashed var(--rule); }
+.project-head { margin-bottom: 1.75rem; display: grid; gap: 0.35rem; }
+.project-head h3 { font-size: clamp(1.45rem, 2.8vw, 1.85rem); font-weight: 800; font-stretch: 112%; }
+.project-head .sub { color: var(--ink-2); font-size: 1.1rem; }
+.project-body { display: grid; grid-template-columns: 15.5rem minmax(0, 1fr); gap: clamp(1.75rem, 4vw, 3.5rem); align-items: start; }
+.project-aside { position: sticky; top: calc(var(--bar-h) + 1.25rem); display: grid; gap: 1.4rem; }
+.meta-block { display: grid; gap: 0.8rem; margin: 0; }
+.meta-block dt { font-size: 0.75rem; color: var(--ink-2); }
+.meta-block dd { margin: 0.15rem 0 0; font-size: 0.9rem; line-height: 1.45; }
+.project-main { min-width: 0; display: grid; gap: 1.6rem; }
+.project-main .lead { font-size: 1.2rem; line-height: 1.5; max-width: 60ch; }
+@media (max-width: 860px) {
+  .project-body { grid-template-columns: 1fr; }
+  .project-aside { position: static; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); align-items: start; }
+}
+
+/* Plus Ultra drafting sheet */
+.sheet { background: var(--sheet); border: 1.5px solid var(--ink); padding: 5px; }
+.sheet-inner { border: 1px solid var(--ink); padding: clamp(12px, 2.5vw, 24px); }
+.drawing { position: relative; width: 100%; aspect-ratio: 1640 / 620; }
 .drawing svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .leader { fill: none; stroke: var(--ink); stroke-width: 1.25; }
-.leader-dot { fill: var(--dot); stroke: var(--dot-ring); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.leader-dot { fill: #1b1a1f; stroke: #ffffff; stroke-width: 2; vector-effect: non-scaling-stroke; }
 @media (prefers-reduced-motion: no-preference) {
   .leader { stroke-dasharray: 1; animation: draw 0.9s cubic-bezier(.3,.7,.2,1) backwards; }
-  .leader:nth-of-type(2) { animation-delay: .1s; }
-  .leader:nth-of-type(3) { animation-delay: .2s; }
-  .leader:nth-of-type(4) { animation-delay: .3s; }
   @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 }
-.balloon {
-  position: absolute; transform: translate(-50%, -50%);
-  width: 2.1rem; height: 2.1rem; border-radius: 50%;
-  border: 1.5px solid var(--ink); background: var(--sheet); color: var(--ink);
-  display: grid; place-items: center; font-weight: 700; font-size: 0.95rem; line-height: 1;
-}
-@media (max-width: 640px) { .balloon { width: 1.5rem; height: 1.5rem; font-size: 0.72rem; border-width: 1.25px; } }
-
-.sheet-foot { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); margin-top: clamp(1rem, 2.5vw, 1.75rem); border: 1px solid var(--ink); }
+.balloon { position: absolute; transform: translate(-50%, -50%); width: 1.9rem; height: 1.9rem; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--sheet); color: var(--ink); display: grid; place-items: center; font-weight: 700; font-size: 0.9rem; line-height: 1; }
+@media (max-width: 640px) { .balloon { width: 1.4rem; height: 1.4rem; font-size: 0.7rem; border-width: 1.25px; } }
+.sheet-foot { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); margin-top: clamp(0.9rem, 2vw, 1.4rem); border: 1px solid var(--ink); }
 .bom { width: 100%; border-collapse: collapse; font-size: 0.82rem; line-height: 1.35; }
 .bom th, .bom td { text-align: left; vertical-align: top; padding: 0.5rem 0.65rem; border-bottom: 1px solid var(--rule); }
-.bom thead th { font-weight: 400; color: var(--ink-2); font-size: 0.72rem; border-bottom: 1px solid var(--ink); }
+.bom thead th { font-weight: 400; color: var(--ink-2); font-size: 0.75rem; border-bottom: 1px solid var(--ink); }
 .bom tbody tr:last-child td { border-bottom: 0; }
 .bom td:first-child { width: 2.6rem; text-align: center; font-weight: 700; }
 .bom td:nth-child(2) { font-weight: 700; white-space: nowrap; }
@@ -144,297 +343,66 @@ sub { font-size: 0.7em; }
 .tb:nth-child(even) { border-right: 1px solid var(--rule); }
 .tb-wide { grid-column: 1 / -1; }
 .tb:last-child, .tb:nth-last-child(2):not(.tb-wide) { border-bottom: 0; }
-.tb-label { display: block; font-size: 0.68rem; color: var(--ink-2); }
+.tb-label { display: block; font-size: 0.75rem; color: var(--ink-2); }
 .tb-value { display: block; font-weight: 700; font-size: 0.92rem; line-height: 1.25; }
 .tb-wide .tb-value { font-size: 1.15rem; }
-@media (max-width: 760px) {
+@media (max-width: 1000px) {
   .sheet-foot { grid-template-columns: 1fr; }
   .titleblock { border-left: 0; border-top: 1px solid var(--ink); }
   .bom td:nth-child(2) { white-space: normal; }
 }
-
-/* ---------- sections ---------- */
-.section { padding-block: clamp(3rem, 7vw, 5rem); border-top: 1px solid var(--rule); }
-.section-head { margin-bottom: clamp(1.75rem, 4vw, 2.75rem); display: grid; gap: 0.55rem; }
-.section-head h2 { font-size: clamp(1.6rem, 3.2vw, 2.1rem); font-weight: 800; font-stretch: 125%; letter-spacing: 0; }
-.section-head p { color: var(--ink-2); max-width: 62ch; }
-#projects .section-head h2 { font-size: clamp(2.1rem, 4.6vw, 3rem); }
-
-.role { color: var(--ink-2); margin-top: 0.4rem; }
-.prose { max-width: 66ch; }
-.prose > * + * { margin-top: 0.9rem; }
-ul.points { margin: 0; padding-left: 1.15rem; display: grid; gap: 0.6rem; }
-ul.points li::marker { color: var(--accent); }
-ul.points strong { font-weight: 600; }
-
-/* spec / readout tables share the title-block language */
-.spec { width: 100%; border-collapse: collapse; border: 1px solid var(--ink); background: var(--sheet); font-family: var(--f-display); }
-.spec caption { caption-side: top; text-align: left; font-size: 0.78rem; color: var(--ink-2); padding-bottom: 0.4rem; }
-.spec th, .spec td { padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: baseline; }
-.spec tr:last-child th, .spec tr:last-child td { border-bottom: 0; }
-.spec th { font-weight: 400; font-size: 0.8rem; color: var(--ink-2); }
-.spec td { font-weight: 700; font-size: 0.95rem; }
-.spec td.num { text-align: right; white-space: nowrap; font-family: var(--f-data); font-variant-numeric: tabular-nums; font-weight: 700; font-stretch: 112%; }
-.spec tr.key { background: var(--accent-wash); }
-.spec tr.key td { color: var(--accent); }
-
-/* ---------- current work ---------- */
-.now-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
-.now-grid > * { min-width: 0; }
-.now-main h3, .now-side h3 { font-size: 1.3rem; }
-.now-main .spec { margin-block: 1.4rem; }
-.now-fig { margin-top: 1.6rem; }
-.now-side { border-left: 1px solid var(--rule); padding-left: clamp(1.25rem, 3vw, 2rem); }
-@media (max-width: 860px) {
-  .now-grid { grid-template-columns: 1fr; }
-  .now-side { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 2rem; }
-}
-
-/* ---------- projects ---------- */
-.project + .project { margin-top: clamp(3.5rem, 8vw, 5.5rem); padding-top: clamp(3.5rem, 8vw, 5.5rem); border-top: 1px dashed var(--rule); }
-.project-head { margin-bottom: 1.75rem; display: grid; gap: 0.35rem; }
-.project-head h3 { font-size: clamp(1.45rem, 2.8vw, 1.85rem); font-weight: 800; font-stretch: 112%; letter-spacing: 0; }
-.project-head .sub { color: var(--ink-2); font-size: 1.1rem; }
-.project-body { display: grid; grid-template-columns: 15.5rem minmax(0, 1fr); gap: clamp(1.75rem, 4vw, 3.5rem); align-items: start; }
-.project-aside { position: sticky; top: calc(var(--bar-h) + 1.25rem + env(safe-area-inset-top, 0px)); display: grid; gap: 1.4rem; font-family: var(--f-display); }
-.meta-block dt { font-size: 0.75rem; color: var(--ink-2); }
-.meta-block dd { margin: 0.15rem 0 0; font-size: 0.9rem; line-height: 1.45; }
-.meta-block { display: grid; gap: 0.8rem; margin: 0; }
-.project-main { min-width: 0; display: grid; gap: 1.6rem; }
-.project-main .lead { font-size: 1.2rem; line-height: 1.5; max-width: 60ch; }
-.project-main h4 { font-size: 1rem; margin-bottom: 0.6rem; }
-@media (max-width: 860px) {
-  .project-body { grid-template-columns: 1fr; }
-  .project-aside { position: static; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); align-items: start; }
-}
-
-.figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 0; }
-.figs.stack { grid-template-columns: minmax(0, 1fr); }
-@media (max-width: 520px) { .figs { grid-template-columns: minmax(0, 1fr); } }
-figure { margin: 0; min-width: 0; display: grid; gap: 0.5rem; align-content: start; }
-.plate {
-  display: block; width: 100%; padding: 0.6rem; margin: 0;
-  background: var(--plate); border: 1px solid var(--rule); border-radius: 2px;
-  cursor: zoom-in; font: inherit; color: inherit;
-}
-.plate img { width: 100%; }
-.plate.photo { padding: 0; overflow: hidden; }
-.plate:hover { border-color: var(--ink-2); }
-figcaption { font-size: 0.86rem; line-height: 1.45; color: var(--ink-2); }
-figcaption b { font-family: var(--f-display); color: var(--ink); font-weight: 700; margin-right: 0.3em; }
-
-
-/* ---------- background ---------- */
-.bg-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 3rem); }
-.bg-grid > div { min-width: 0; }
-.bg-grid h3 { font-size: 1.05rem; margin-bottom: 0.9rem; padding-bottom: 0.55rem; border-bottom: 1px solid var(--ink); }
-.entries { display: grid; gap: 1.1rem; margin: 0; }
-.entries dt { font-weight: 600; line-height: 1.35; }
-.entries dd { margin: 0.2rem 0 0; color: var(--ink-2); font-size: 0.97rem; line-height: 1.5; }
-.entries .when { font-family: var(--f-display); font-size: 0.78rem; color: var(--ink-2); display: block; margin-top: 0.15rem; font-weight: 400; }
-@media (max-width: 900px) { .bg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 600px) { .bg-grid { grid-template-columns: 1fr; } }
-
-/* ---------- contact ---------- */
-.contact-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
-@media (max-width: 760px) { .contact-grid { grid-template-columns: 1fr; } }
-.contact-list { display: grid; gap: 0; margin: 0; border-top: 1px solid var(--ink); font-family: var(--f-display); }
-.contact-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 1rem; padding-block: 0.8rem; border-bottom: 1px solid var(--rule); }
-.contact-row dt { font-size: 0.78rem; color: var(--ink-2); }
-.contact-row dd { margin: 0; display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; min-width: 0; }
-.contact-row a { font-weight: 700; overflow-wrap: anywhere; }
-.copy { font-family: var(--f-display); font-size: 0.75rem; padding: 0.2rem 0.55rem; border: 1px solid var(--rule); border-radius: 3px; background: transparent; color: var(--ink-2); cursor: pointer; }
-.copy:hover { border-color: var(--ink-2); color: var(--ink); }
-.band { background: var(--band); color: var(--on-band); border-top: 0; }
-.band .section-head p { color: var(--on-band-2); }
-.band .contact-list { border-top-color: var(--on-band); }
-.band .contact-row { border-bottom-color: var(--band-rule); }
-.band .contact-row dt { color: var(--on-band-2); }
-.band a { color: var(--on-band); }
-.band .copy { border-color: var(--band-rule); color: var(--on-band-2); }
-.band .copy:hover { border-color: var(--on-band); color: var(--on-band); }
-.band :focus-visible { outline-color: var(--on-band); }
-.site-foot { padding-block: 2rem 2.5rem; color: var(--ink-2); font-size: 0.85rem; border-top: 1px solid var(--rule); }
-
-/* ---------- figure viewer ---------- */
-dialog.viewer { border: 0; padding: 0; background: transparent; max-width: 94vw; max-height: 92vh; overflow: visible; }
-dialog.viewer::backdrop { background: rgba(20, 12, 13, 0.86); }
-.viewer-inner { display: grid; gap: 0.6rem; justify-items: center; }
-.viewer img { max-width: 94vw; max-height: 80vh; width: auto; height: auto; background: #ffffff; padding: 0.5rem; border-radius: 2px; }
-.viewer p { color: #e6ebf0; font-size: 0.9rem; max-width: 70ch; text-align: center; font-family: var(--f-body); }
-.viewer .btn { color: #e6ebf0; border-color: #e6ebf0; }
-.viewer .btn:hover { background: #e6ebf0; color: #141213; }
 </style>
-</head>
-<body>
-<header class="bar">
-  <div class="wrap">
-    <a class="who" href="#top">Mark Kahley</a>
-    <nav aria-label="Sections">
-      <a href="#now">Now</a>
-      <a href="#projects">Projects</a>
-      <a href="#background">Background</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </div>
-</header>
-
-<main id="top">
-  <section class="hero">
-    <div class="wrap">
-      <div class="hero-top">
-        <div class="hero-text">
-          <h1>Mark Kahley</h1>
-          <p class="lede">Aerospace engineering student at Texas A&amp;M. I design, build, and fly rockets, and I write the simulations that predict how they will fly.</p>
-          <p class="facts">B.S. Aerospace Engineering with a minor in Mathematics, Class of 2028. 3.86 GPA, Engineering Honors. Looking for a summer 2027 internship in aerospace.</p>
-          <span class="card-rule" aria-hidden="true"></span>
-          <div class="actions">
-            <a class="btn primary" href="mailto:mark.a.kahley@gmail.com">Email me</a>
-            <a class="btn" href="Mark_Kahley_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
-            <a class="btn" href="https://www.linkedin.com/in/mark-kahley" target="_blank" rel="noopener">LinkedIn</a>
-          </div>
-        </div>
-        <img class="headshot" src="images/mark-kahley-headshot.jpg" width="640" height="800" alt="Headshot of Mark Kahley">
-      </div>
-
-      <div class="sheet">
-        <div class="sheet-inner">
-          <div class="drawing" role="img" aria-label="SolidWorks side view of Plus Ultra 1.0 with numbered callouts for the nose cone, body tube, fins and motor mount">
-            <svg viewBox="-40 -120 1640 620" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-              <image href="images/plus-ultra-cad.png" x="0" y="0" width="1458" height="450"/>
-              <path class="leader" pathLength="1" vector-effect="non-scaling-stroke" d="M215 -70 L250 270"/>
-              <path class="leader" pathLength="1" vector-effect="non-scaling-stroke" d="M760 -70 L760 272"/>
-              <path class="leader" pathLength="1" vector-effect="non-scaling-stroke" d="M1190 -70 L1305 132"/>
-              <path class="leader" pathLength="1" vector-effect="non-scaling-stroke" d="M1530 297 L1408 297"/>
-              <circle class="leader-dot" cx="250" cy="270" r="7"/>
-              <circle class="leader-dot" cx="760" cy="272" r="7"/>
-              <circle class="leader-dot" cx="1305" cy="132" r="7"/>
-              <circle class="leader-dot" cx="1408" cy="297" r="7"/>
-            </svg>
-            <span class="balloon" aria-hidden="true" style="left:15.55%;top:8.06%">1</span>
-            <span class="balloon" aria-hidden="true" style="left:48.78%;top:8.06%">2</span>
-            <span class="balloon" aria-hidden="true" style="left:75.00%;top:8.06%">3</span>
-            <span class="balloon" aria-hidden="true" style="left:95.73%;top:67.26%">4</span>
-          </div>
-
-          <div class="sheet-foot">
-            <table class="bom">
-              <thead><tr><th scope="col">Item</th><th scope="col">Part</th><th scope="col">Notes</th></tr></thead>
-              <tbody>
-                <tr><td>1</td><td>Nose cone</td><td>3D printed on a Bambu Lab P1S</td></tr>
-                <tr><td>2</td><td>Body tube</td><td>Cardboard airframe</td></tr>
-                <tr><td>3</td><td>Fins</td><td>3D printed, through-the-wall mount with a friction fit that holds alignment during assembly</td></tr>
-                <tr><td>4</td><td>Motor mount</td><td>Custom printed mount that aligns the fins and holds the Estes E12 in place</td></tr>
-              </tbody>
-            </table>
-            <div class="titleblock">
-              <div class="tb tb-wide"><span class="tb-label">Title</span><span class="tb-value">Plus Ultra 1.0</span></div>
-              <div class="tb"><span class="tb-label">Class</span><span class="tb-value">E, Estes E12</span></div>
-              <div class="tb"><span class="tb-label">Apogee, measured</span><span class="tb-value">1,064 ft</span></div>
-              <div class="tb"><span class="tb-label">Drawn</span><span class="tb-value">M. Kahley</span></div>
-              <div class="tb"><span class="tb-label">Date</span><span class="tb-value">May 2026</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="now">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Now</h2>
-        <p>Where my time goes this semester.</p>
-      </div>
-      <div class="now-grid">
-        <div class="now-main">
-          <h3>Texas A&amp;M Rocket Engine Design (RED)</h3>
-          <p class="role">Forebody team member on Icarus. Selected through a technical interview. Sep 2026 to present.</p>
-          <table class="spec">
-            <caption>Icarus liquid launch vehicle</caption>
-            <tbody>
-              <tr><th scope="row">Propulsion</th><td>Pressure-fed ethanol / N<sub>2</sub>O bipropellant</td></tr>
-              <tr><th scope="row">Competition</th><td>TCPF FAR challenge</td></tr>
-              <tr><th scope="row">Target apogee</th><td>85,000 ft, supersonic</td></tr>
-              <tr><th scope="row">Airframe</th><td>7.5 in diameter</td></tr>
-              <tr class="key"><th scope="row">My focus</th><td>6-DOF trajectory simulation</td></tr>
-            </tbody>
-          </table>
-          <ul class="points prose">
-            <li>I'm writing a 6-DOF trajectory simulator for Icarus from scratch in Python. It uses quaternion rigid-body dynamics, RK4 integration, RASAero II aerodynamic tables, and integrates either a custom transient engine simulation or an .eng file for thrust analysis.</li>
-            <li>I led the airframe diameter trade study in Excel, comparing apogee and stability for a 6 in and a 7.5 in airframe. The team adopted the 7.5 in airframe based on the results.</li>
-            <li>I ran full 6-DOF flight simulations with a transient engine model to find the apogee-optimal nozzle expansion ratio. The results guided the team's final nozzle choice.</li>
-          </ul>
-          <figure class="now-fig">
-            <button class="plate" type="button" data-zoom="images/icarus-6dof.png" data-caption="Icarus 6-DOF simulation: altitude, speed, Mach number, total angle of attack, nose tilt, and trajectory, with rail exit, burnout, and apogee marked.">
-              <img src="images/icarus-6dof.png" width="1495" height="796" alt="Six plots from the Icarus 6-DOF simulation: altitude, speed, Mach number, total angle of attack, nose tilt from vertical, and altitude versus downrange distance" loading="lazy">
-            </button>
-            <figcaption><b>Fig. A</b>Output from my Icarus 6-DOF simulator, with rail exit, burnout, and apogee marked.</figcaption>
-          </figure>
-        </div>
-        <div class="now-side">
-          <h3>Students for the Exploration and Development of Space</h3>
-          <p class="role">Officer, Student Astronaut Corps Coordinator. Apr 2026 to present.</p>
-          <div class="prose" style="margin-top:1.1rem">
-            <p>I lead the Student Astronaut Corps, a semester-long, hands-on program that takes 20+ underclassmen through rocket design, fabrication, and launch.</p>
-            <p>I also run the program's technical workshops, guest speaker events, and tours.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="section" id="projects">
     <div class="wrap">
       <div class="section-head">
         <h2>Projects</h2>
       </div>
 
-      <article class="project" id="plus-ultra">
+      <article class="project" id="fea">
         <header class="project-head">
-          <h3>Plus Ultra 1.0</h3>
-          <p class="sub">E-class model rocket: design, fabrication, and flight test</p>
+          <h3>2-D truss and beam finite element solver</h3>
+          <p class="sub">A finite element solver written from scratch, with a mesh convergence study on a wing beam</p>
         </header>
         <div class="project-body">
           <aside class="project-aside">
             <dl class="meta-block">
-              <div><dt>Date</dt><dd>May 2026</dd></div>
-              <div><dt>Tools</dt><dd>SolidWorks, OpenRocket, Bambu Lab P1S</dd></div>
+              <div><dt>Date</dt><dd>November 2026</dd></div>
+              <div><dt>Tools</dt><dd>Python, NumPy, SciPy, Matplotlib, Git</dd></div>
             </dl>
             <table class="spec">
-              <caption>Apogee</caption>
-              <tbody>
-                <tr><th scope="row">Predicted</th><td class="num">1,227 ft</td></tr>
-                <tr><th scope="row">Measured</th><td class="num">1,064 ft</td></tr>
-                <tr class="key"><th scope="row">Error</th><td class="num">15.3%</td></tr>
+                            <tbody>
+                <tr><th scope="row">3 elements</th><td class="num">3.5%</td></tr>
+                <tr><th scope="row">6 elements</th><td class="num">0.63%</td></tr>
+                <tr class="key"><th scope="row">12 elements</th><td class="num">0.11%</td></tr>
               </tbody>
             </table>
           </aside>
           <div class="project-main">
-            <p class="lead">A custom E-class rocket taken through a full design cycle: simulation, CAD, 3D printing, assembly, and a flight test measured by an onboard altimeter.</p>
-            <div class="figs">
+            <p class="lead">A 2-D finite element solver for trusses and Euler–Bernoulli beams, written from scratch in Python, then used to study how a beam solution converges under a wing-like lift load.</p>
+            <div class="figs stack">
               <figure>
-                <button class="plate" type="button" data-zoom="images/plus-ultra-development.jpg" data-caption="Development: OpenRocket design, SolidWorks assembly, and the pre-paint build.">
-                  <img src="images/plus-ultra-development.jpg" width="462" height="538" alt="Three views of the rocket: the OpenRocket design, the SolidWorks assembly, and the unpainted physical build" loading="lazy">
+                <button class="plate" type="button" data-zoom="images/fea-truss.png" data-caption="Deformed truss under three point loads, members colored by axial stress, over the unloaded reference shape.">
+                  <img src="images/fea-truss.png" width="2000" height="987" alt="Deformed truss under three 50-unit point loads, members colored from blue for compression to red for tension, drawn over the dashed unloaded shape" loading="lazy">
                 </button>
-                <figcaption><b>Fig. 1</b>From OpenRocket design to SolidWorks assembly to the pre-paint build.</figcaption>
+                <figcaption><b>Fig. 6</b>Deformed truss colored by axial stress.</figcaption>
               </figure>
               <figure>
-                <button class="plate photo" type="button" data-zoom="images/plus-ultra-launch.jpg" data-caption="Flight test launch of Plus Ultra 1.0.">
-                  <img src="images/plus-ultra-launch.jpg" width="702" height="763" alt="Plus Ultra 1.0 lifting off the pad under an overcast sky" loading="lazy">
+                <button class="plate" type="button" data-zoom="images/fea-beam.png" data-caption="Strut-braced wing beam under an elliptical lift load: deflection and bending moment at 3, 6, and 12 elements.">
+                  <img src="images/fea-beam.png" width="2000" height="1096" alt="Beam deflection and bending moment along the span at 3, 6, and 12 elements, with a clamped support at the root and a pin support at the strut" loading="lazy">
                 </button>
-                <figcaption><b>Fig. 2</b>Flight test. Nominal ascent, parachute deployment, and recovery.</figcaption>
+                <figcaption><b>Fig. 7</b>Wing beam under elliptical lift: deflection and bending moment at three mesh refinements. Free-end moment error (exact = 0), % of peak moment: 3.5% at 3 elements, 0.63% at 6, and 0.11% at 12.</figcaption>
               </figure>
             </div>
             <div class="prose">
               <h4>What I did</h4>
               <ul class="points">
-                <li><strong>Simulation before hardware.</strong> I used OpenRocket stability and trajectory runs to set fin geometry, body tube length, nose cone shape, and mass distribution. The same runs checked off-rail velocity, deployment timing, and descent rate before anything was built.</li>
-                <li><strong>CAD built for printing.</strong> I replicated the design as a SolidWorks assembly. Through-the-wall fins with a friction fit keep alignment during assembly, and a custom motor mount holds both the fins and the motor. Every printed part was designed with peak flight loads in mind.</li>
-                <li><strong>Assembly and recovery.</strong> I anchored the shock cord for peak deployment loads and packed the parachute with wadding for a clean deployment from the motor's ejection charge.</li>
+                <li><strong>Solver structure.</strong> Separate routines for input parsing, element calculations, assembly, constraints, solution, post-processing, and reporting, with data passed explicitly between them. A keyword-based input file defines each problem, so eight analysis cases run with no code changes.</li>
+                <li><strong>Elements.</strong> 2-D truss elements built from nodal direction cosines, and Euler–Bernoulli beam elements with Hermite cubic shape functions, assembled through a local-to-global DOF map for determinate and indeterminate structures.</li>
+                <li><strong>Distributed load.</strong> I converted an elliptical lift distribution on a strut-braced wing into consistent nodal forces and moments by integrating it against each shape function with SciPy quadrature.</li>
+                <li><strong>Post-processing.</strong> Truss member stresses, beam deflection, and bending moment from M = EIv″, with automated reports, stress-colored deformed shapes, and mesh overlays.</li>
               </ul>
               <h4 style="margin-top:1.5rem">Result</h4>
-              <p>The flight was nominal from liftoff through recovery. The prediction overshot the measured apogee by 15.3%. The likely causes are weathercocking, parasitic drag the model didn't capture, and variation in the motor's actual total impulse.</p>
+              <p>Free-end moment error fell from 3.5% to 0.11% of peak moment, about 30×, while nodal deflections matched at every mesh.</p>
             </div>
           </div>
         </div>
@@ -468,13 +436,13 @@ dialog.viewer::backdrop { background: rgba(20, 12, 13, 0.86); }
                 <button class="plate" type="button" data-zoom="images/sim-trajectory.png" data-caption="Simulated 3D trajectory of Plus Ultra 1.0, apogee 372.2 m.">
                   <img src="images/sim-trajectory.png" width="509" height="480" alt="3D plot of the simulated trajectory, rising to a 372.2 meter apogee and drifting northeast before impact" loading="lazy">
                 </button>
-                <figcaption><b>Fig. 3</b>Simulated 3D trajectory. Apogee 372.2 m.</figcaption>
+                <figcaption><b>Fig. 8</b>Simulated 3D trajectory. Apogee 372.2 m.</figcaption>
               </figure>
               <figure>
                 <button class="plate" type="button" data-zoom="images/sim-dispersion.png" data-caption="Monte Carlo landing dispersion, 1,000 runs, with mean landing point and launch point marked.">
                   <img src="images/sim-dispersion.png" width="508" height="480" alt="Scatter plot of 1,000 simulated landing points clustered about 30 meters east and 30 meters north of the launch point" loading="lazy">
                 </button>
-                <figcaption><b>Fig. 4</b>Landing dispersion across 1,000 Monte Carlo runs.</figcaption>
+                <figcaption><b>Fig. 9</b>Landing dispersion across 1,000 Monte Carlo runs.</figcaption>
               </figure>
             </div>
             <div class="prose">
@@ -488,6 +456,97 @@ dialog.viewer::backdrop { background: rgba(20, 12, 13, 0.86); }
               </ul>
               <h4 style="margin-top:1.5rem">Result</h4>
               <p>The simulator matched OpenRocket's apogee for Plus Ultra 1.0 on an Estes E12 to within 1.0%. The Monte Carlo run characterized both apogee variance and the landing footprint, the same kind of dispersion workflow used in range-safety analysis.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" id="plus-ultra">
+        <header class="project-head">
+          <h3>Plus Ultra 1.0</h3>
+          <p class="sub">E-class model rocket: design, fabrication, and flight test</p>
+        </header>
+        <div class="project-body">
+          <aside class="project-aside">
+            <dl class="meta-block">
+              <div><dt>Date</dt><dd>May 2026</dd></div>
+              <div><dt>Tools</dt><dd>SolidWorks, OpenRocket, Bambu Lab P1S</dd></div>
+            </dl>
+            <table class="spec">
+              <caption>Apogee</caption>
+              <tbody>
+                <tr><th scope="row">Predicted</th><td class="num">1,227 ft</td></tr>
+                <tr><th scope="row">Measured</th><td class="num">1,064 ft</td></tr>
+                <tr class="key"><th scope="row">Error</th><td class="num">15.3%</td></tr>
+              </tbody>
+            </table>
+          </aside>
+          <div class="project-main">
+            <p class="lead">A custom E-class rocket taken through a full design cycle: simulation, CAD, 3D printing, assembly, and a flight test measured by an onboard altimeter.</p>
+
+            <div class="sheet">
+              <div class="sheet-inner">
+                <div class="drawing" role="img" aria-label="SolidWorks side view of Plus Ultra 1.0 with numbered callouts for the nose cone, body tube, fins and motor mount">
+                  <svg viewBox="-40 -120 1640 620" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                    <image href="images/plus-ultra-cad.png" x="0" y="0" width="1458" height="450"/>
+                    <path class="leader" pathLength="1" vector-effect="non-scaling-stroke" d="M215 -70 L250 270"/>
+                    <path class="leader" pathLength="1" vector-effect="non-scaling-stroke" d="M760 -70 L760 272"/>
+                    <path class="leader" pathLength="1" vector-effect="non-scaling-stroke" d="M1190 -70 L1305 132"/>
+                    <path class="leader" pathLength="1" vector-effect="non-scaling-stroke" d="M1530 297 L1408 297"/>
+                    <circle class="leader-dot" cx="250" cy="270" r="7"/>
+                    <circle class="leader-dot" cx="760" cy="272" r="7"/>
+                    <circle class="leader-dot" cx="1305" cy="132" r="7"/>
+                    <circle class="leader-dot" cx="1408" cy="297" r="7"/>
+                  </svg>
+                  <span class="balloon" aria-hidden="true" style="left:15.55%;top:8.06%">1</span>
+                  <span class="balloon" aria-hidden="true" style="left:48.78%;top:8.06%">2</span>
+                  <span class="balloon" aria-hidden="true" style="left:75.00%;top:8.06%">3</span>
+                  <span class="balloon" aria-hidden="true" style="left:95.73%;top:67.26%">4</span>
+                </div>
+                <div class="sheet-foot">
+                  <table class="bom">
+                    <thead><tr><th scope="col">Item</th><th scope="col">Part</th><th scope="col">Notes</th></tr></thead>
+                    <tbody>
+                      <tr><td>1</td><td>Nose cone</td><td>3D printed on a Bambu Lab P1S</td></tr>
+                      <tr><td>2</td><td>Body tube</td><td>Cardboard airframe</td></tr>
+                      <tr><td>3</td><td>Fins</td><td>3D printed, through-the-wall mount with a friction fit that holds alignment during assembly</td></tr>
+                      <tr><td>4</td><td>Motor mount</td><td>Custom printed mount that aligns the fins and holds the Estes E12 in place</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="titleblock">
+                    <div class="tb tb-wide"><span class="tb-label">Title</span><span class="tb-value">Plus Ultra 1.0</span></div>
+                    <div class="tb"><span class="tb-label">Class</span><span class="tb-value">E, Estes E12</span></div>
+                    <div class="tb"><span class="tb-label">Apogee, measured</span><span class="tb-value">1,064 ft</span></div>
+                    <div class="tb"><span class="tb-label">Drawn</span><span class="tb-value">M. Kahley</span></div>
+                    <div class="tb"><span class="tb-label">Date</span><span class="tb-value">May 2026</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="figs">
+              <figure>
+                <button class="plate" type="button" data-zoom="images/plus-ultra-development.jpg" data-caption="Development: OpenRocket design, SolidWorks assembly, and the pre-paint build.">
+                  <img src="images/plus-ultra-development.jpg" width="462" height="538" alt="Three views of the rocket: the OpenRocket design, the SolidWorks assembly, and the unpainted physical build" loading="lazy">
+                </button>
+                <figcaption><b>Fig. 10</b>From OpenRocket design to SolidWorks assembly to the pre-paint build.</figcaption>
+              </figure>
+              <figure>
+                <button class="plate photo" type="button" data-zoom="images/plus-ultra-launch.jpg" data-caption="Flight test launch of Plus Ultra 1.0.">
+                  <img src="images/plus-ultra-launch.jpg" width="702" height="763" alt="Plus Ultra 1.0 lifting off the pad under an overcast sky" loading="lazy">
+                </button>
+                <figcaption><b>Fig. 11</b>Flight test. Nominal ascent, parachute deployment, and recovery.</figcaption>
+              </figure>
+            </div>
+            <div class="prose">
+              <h4>What I did</h4>
+              <ul class="points">
+                <li><strong>Simulation before hardware.</strong> I used OpenRocket stability and trajectory runs to set fin geometry, body tube length, nose cone shape, and mass distribution. The same runs checked off-rail velocity, deployment timing, and descent rate before anything was built.</li>
+                <li><strong>CAD built for printing.</strong> I replicated the design as a SolidWorks assembly. Through-the-wall fins with a friction fit keep alignment during assembly, and a custom motor mount holds both the fins and the motor. Every printed part was designed with peak flight loads in mind.</li>
+                <li><strong>Assembly and recovery.</strong> I anchored the shock cord for peak deployment loads and packed the parachute with wadding for a clean deployment from the motor's ejection charge.</li>
+              </ul>
+              <h4 style="margin-top:1.5rem">Result</h4>
+              <p>The flight was nominal from liftoff through recovery. The prediction overshot the measured apogee by 15.3%. The likely causes are weathercocking, parasitic drag the model didn't capture, and variation in the motor's actual total impulse.</p>
             </div>
           </div>
         </div>
@@ -518,15 +577,15 @@ dialog.viewer::backdrop { background: rgba(20, 12, 13, 0.86); }
             <div class="figs stack">
               <figure>
                 <button class="plate" type="button" data-zoom="images/turbojet-ts.png" data-caption="T-s diagram of the cycle, with and without afterburner.">
-                  <img src="images/turbojet-ts.png" width="2349" height="1334" alt="Temperature versus entropy diagram: vertical isentropic compression and expansion, heat addition in the combustor and afterburner" loading="lazy">
+                  <img src="images/turbojet-ts.png" width="2000" height="1136" alt="Temperature versus entropy diagram: vertical isentropic compression and expansion, heat addition in the combustor and afterburner" loading="lazy">
                 </button>
-                <figcaption><b>Fig. 5</b>T–s diagram. Compression and turbine expansion run vertically (isentropic); the combustor and afterburner add heat.</figcaption>
+                <figcaption><b>Fig. 12</b>T–s diagram. Compression and turbine expansion run vertically (isentropic); the combustor and afterburner add heat.</figcaption>
               </figure>
               <figure>
                 <button class="plate" type="button" data-zoom="images/turbojet-pv.png" data-caption="P-v diagram of the cycle, with and without afterburner.">
                   <img src="images/turbojet-pv.png" width="760" height="411" alt="Pressure versus specific volume diagram: compression stages up to about 3.5 megapascals, constant-pressure combustion and afterburning, expansion through the turbine and nozzle" loading="lazy">
                 </button>
-                <figcaption><b>Fig. 6</b>P–v diagram. Combustion and afterburning run at constant pressure.</figcaption>
+                <figcaption><b>Fig. 13</b>P–v diagram. Combustion and afterburning run at constant pressure.</figcaption>
               </figure>
             </div>
             <div class="prose">
@@ -545,6 +604,16 @@ dialog.viewer::backdrop { background: rgba(20, 12, 13, 0.86); }
     </div>
   </section>
 
+<style>
+.bg-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 3rem); }
+.bg-grid h3 { font-size: 1.05rem; margin-bottom: 0.9rem; padding-bottom: 0.55rem; border-bottom: 1px solid var(--ink); }
+.entries { display: grid; gap: 1.1rem; margin: 0; }
+.entries dt { font-weight: 600; line-height: 1.35; }
+.entries dd { margin: 0.2rem 0 0; color: var(--ink-2); font-size: 0.97rem; line-height: 1.5; }
+.entries .when { font-size: 0.8rem; display: block; margin-top: 0.15rem; }
+@media (max-width: 900px) { .bg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .bg-grid { grid-template-columns: 1fr; } }
+</style>
   <section class="section" id="background">
     <div class="wrap">
       <div class="section-head">
@@ -554,79 +623,71 @@ dialog.viewer::backdrop { background: rgba(20, 12, 13, 0.86); }
         <div>
           <h3>Education</h3>
           <dl class="entries">
-            <div>
-              <dt>Texas A&amp;M University</dt>
-              <dd>B.S. Aerospace Engineering, minor in Mathematics<span class="when">Expected May 2028</span></dd>
-            </div>
-            <div>
-              <dt>3.86 / 4.0 GPA</dt>
-              <dd>Engineering Honors Program, top 10%</dd>
-            </div>
+            <div><dt>Texas A&amp;M University</dt><dd>B.S. Aerospace Engineering, minor in Mathematics<span class="when">Expected May 2028</span></dd></div>
+            <div><dt>3.84 / 4.0 GPA</dt><dd>Engineering Honors Program</dd></div>
           </dl>
         </div>
         <div>
           <h3>Skills</h3>
           <dl class="entries">
-            <div><dt>CAD and fabrication</dt><dd>SolidWorks parametric CAD, 3D printing for flight hardware</dd></div>
-            <div><dt>Simulation and analysis</dt><dd>Python (NumPy, Matplotlib, PyYAML, pytest), MATLAB, OpenRocket, RASAero II, Excel, GitHub</dd></div>
-            <div><dt>Documentation</dt><dd>LaTeX, formal technical reports</dd></div>
+            <div><dt>Software</dt><dd>Python (NumPy, SciPy, pandas, Matplotlib), MATLAB, Git and GitHub, LaTeX, Excel</dd></div>
+            <div><dt>Engineering tools</dt><dd>SolidWorks, RASAero II, OpenRocket, 3D printing</dd></div>
           </dl>
         </div>
         <div>
-          <h3>Also</h3>
+          <h3>Availability</h3>
           <dl class="entries">
-            <div>
-              <dt>Founder, Mark's Real Estate Runners</dt>
-              <dd>Started and ran a courier, signage logistics, and property service supporting 10+ luxury listings each week.<span class="when">May 2023 to Jan 2026</span></dd>
-            </div>
-            <div>
-              <dt>Philanthropy Board, Alpha Sigma Phi</dt>
-              <dd><span class="when">Mar 2025 to present</span></dd>
-            </div>
-            <div>
-              <dt>AIAA student member</dt>
-              <dd><span class="when">Sep 2025 to present</span></dd>
-            </div>
+            <div><dt>Summer 2027 internship</dt><dd>Open to roles in launch vehicles, flight dynamics, simulation, and systems engineering</dd></div>
+            <div><dt>Fall 2027 co-op</dt><dd>Same areas, full-time for the semester</dd></div>
+            <div><dt>U.S. citizen</dt><dd>College Station, Texas</dd></div>
           </dl>
         </div>
       </div>
     </div>
   </section>
 
+<style>
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+@media (max-width: 760px) { .contact-grid { grid-template-columns: 1fr; } }
+.contact-list { display: grid; margin: 0; border-top: 1px solid var(--on-band); }
+.contact-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 1rem; padding-block: 0.8rem; border-bottom: 1px solid var(--band-rule); }
+.contact-row dt { font-size: 0.8rem; color: var(--on-band-2); }
+.contact-row dd { margin: 0; display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; min-width: 0; }
+.contact-row a { font-weight: 700; overflow-wrap: anywhere; }
+.band { background: var(--band); color: var(--on-band); border-top: 0; }
+.band .section-head p { color: var(--on-band-2); }
+.band a { color: var(--on-band); }
+.band :focus-visible { outline-color: var(--on-band); }
+.copy { font-family: var(--f); font-size: 0.78rem; padding: 0.25rem 0.6rem; border: 1px solid var(--band-rule); border-radius: 3px; background: transparent; color: var(--on-band-2); cursor: pointer; }
+.copy:hover { border-color: var(--on-band); color: var(--on-band); }
+.site-foot { padding-block: 2rem 2.5rem; color: var(--ink-2); font-size: 0.85rem; }
+dialog.viewer { border: 0; padding: 0; background: transparent; max-width: 94vw; max-height: 92vh; overflow: visible; }
+dialog.viewer::backdrop { background: rgba(20, 12, 13, 0.86); }
+.viewer-inner { display: grid; gap: 0.6rem; justify-items: center; }
+.viewer img { max-width: 94vw; max-height: 80vh; width: auto; height: auto; background: #ffffff; padding: 0.5rem; border-radius: 2px; }
+.viewer p { color: #eeeae6; font-size: 0.9rem; max-width: 70ch; text-align: center; }
+.viewer .btn { color: #eeeae6; border-color: #eeeae6; }
+.viewer .btn:hover { background: #eeeae6; color: #141213; }
+</style>
   <section class="section band" id="contact">
     <div class="wrap contact-grid">
       <div class="section-head" style="margin-bottom:0">
         <h2>Contact</h2>
-        <p>I'm looking for a summer 2027 internship in aerospace, especially in launch vehicles, flight dynamics, and simulation. Email is the fastest way to reach me.</p>
+        <p>I'm looking for a summer 2027 internship or fall 2027 co-op in aerospace, especially in launch vehicles, flight dynamics, simulation, and systems engineering. Email is the fastest way to reach me.</p>
       </div>
       <dl class="contact-list">
-        <div class="contact-row">
-          <dt>Email</dt>
-          <dd><a id="email" href="mailto:mark.a.kahley@gmail.com">mark.a.kahley@gmail.com</a><button class="copy" id="copy-email" type="button">Copy</button></dd>
-        </div>
-        <div class="contact-row">
-          <dt>LinkedIn</dt>
-          <dd><a href="https://www.linkedin.com/in/mark-kahley" target="_blank" rel="noopener">linkedin.com/in/mark-kahley</a></dd>
-        </div>
-        <div class="contact-row">
-          <dt>GitHub</dt>
-          <dd><a href="https://github.com/markkahley" target="_blank" rel="noopener">github.com/markkahley</a></dd>
-        </div>
-        <div class="contact-row">
-          <dt>Resume</dt>
-          <dd><a href="Mark_Kahley_Resume.pdf" target="_blank" rel="noopener">Mark_Kahley_Resume.pdf</a></dd>
-        </div>
-        <div class="contact-row">
-          <dt>Portfolio</dt>
-          <dd><a href="Mark_Kahley_Portfolio.pdf" target="_blank" rel="noopener">Mark_Kahley_Portfolio.pdf</a></dd>
-        </div>
+        <div class="contact-row"><dt>Email</dt><dd><a id="email" href="mailto:mark.a.kahley@gmail.com">mark.a.kahley@gmail.com</a><button class="copy" id="copy-email" type="button">Copy</button></dd></div>
+        <div class="contact-row"><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/mark-kahley" target="_blank" rel="noopener">linkedin.com/in/mark-kahley</a></dd></div>
+        <div class="contact-row"><dt>GitHub</dt><dd><a href="https://github.com/markkahley" target="_blank" rel="noopener">github.com/markkahley</a></dd></div>
+        <div class="contact-row"><dt>Resume</dt><dd><a href="Mark_Kahley_Resume.pdf" target="_blank" rel="noopener">Mark_Kahley_Resume.pdf</a></dd></div>
+        <div class="contact-row"><dt>Portfolio</dt><dd><a href="Mark_Kahley_Portfolio.pdf" target="_blank" rel="noopener">Mark_Kahley_Portfolio.pdf</a></dd></div>
       </dl>
     </div>
   </section>
 </main>
 
 <footer class="site-foot">
-  <div class="wrap">Mark Kahley, College Station, Texas. Last updated November 2026.</div>
+  <div class="wrap">Mark Kahley, College Station, Texas. Last updated December 2026.</div>
 </footer>
 
 <dialog class="viewer" id="viewer" aria-label="Figure viewer">
@@ -638,17 +699,16 @@ dialog.viewer::backdrop { background: rgba(20, 12, 13, 0.86); }
 </dialog>
 
 <script>
-(function () {
-  var dlg = document.getElementById('viewer');
-  var img = document.getElementById('viewer-img');
-  var cap = document.getElementById('viewer-cap');
-  var canModal = dlg && typeof dlg.showModal === 'function';
-
-  document.querySelectorAll('[data-zoom]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var src = btn.getAttribute('data-zoom');
-      if (!canModal) { window.open(src, '_blank', 'noopener'); return; }
-      var inner = btn.querySelector('img');
+{
+  const dlg = document.getElementById('viewer');
+  const img = document.getElementById('viewer-img');
+  const cap = document.getElementById('viewer-cap');
+  const canModal = dlg && typeof dlg.showModal === 'function';
+  document.querySelectorAll('[data-zoom]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const src = btn.getAttribute('data-zoom');
+      if (!canModal) { location.href = src; return; }
+      const inner = btn.querySelector('img');
       img.src = src;
       img.alt = inner ? inner.alt : '';
       cap.textContent = btn.getAttribute('data-caption') || '';
@@ -656,31 +716,23 @@ dialog.viewer::backdrop { background: rgba(20, 12, 13, 0.86); }
     });
   });
   if (canModal) {
-    document.getElementById('viewer-close').addEventListener('click', function () { dlg.close(); });
-    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    document.getElementById('viewer-close').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   }
-
-  var copyBtn = document.getElementById('copy-email');
-  var email = document.getElementById('email');
-  if (copyBtn && email) {
-    copyBtn.addEventListener('click', function () {
-      var text = email.textContent.trim();
-      var done = function () { copyBtn.textContent = 'Copied'; setTimeout(function () { copyBtn.textContent = 'Copy'; }, 1800); };
-      var fallback = function () {
-        var r = document.createRange(); r.selectNodeContents(email);
-        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
-        copyBtn.textContent = 'Selected';
-        setTimeout(function () { copyBtn.textContent = 'Copy'; }, 1800);
-      };
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(done, fallback);
-        } else { fallback(); }
-      } catch (e) { fallback(); }
-    });
-  }
-})();
+  const copyBtn = document.getElementById('copy-email');
+  const email = document.getElementById('email');
+  const reset = () => setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1800);
+  const fallback = () => {
+    const r = document.createRange(); r.selectNodeContents(email);
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    copyBtn.textContent = 'Selected'; reset();
+  };
+  copyBtn.addEventListener('click', () => {
+    try {
+      navigator.clipboard.writeText(email.textContent.trim()).then(() => { copyBtn.textContent = 'Copied'; reset(); }, fallback);
+    } catch (e) { fallback(); }
+  });
+}
 </script>
-<!--ARTIFACT-END-->
 </body>
 </html>
