@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mark Kahley Portfolio</title>
-<meta name="claude:search" content="Personal engineering portfolio website for an aerospace engineering student. Visitors read about rocket team experience, flight simulation, finite element analysis, model rocket, and propulsion projects, with figures that open full size. Warm off-white pages with maroon accents and a wide bold wordmark, like a resume site or personal homepage.">
-<meta name="description" content="Mark Kahley, aerospace engineering student at Texas A&amp;M. Flight simulation, finite element analysis, rocket design and flight testing, and propulsion analysis.">
+<meta name="claude:search" content="Personal engineering portfolio website for an aerospace engineering student. Visitors read about rocket team experience, flight simulation, finite element analysis, model rocket, and wind tunnel projects, with figures that open full size. Warm off-white pages with maroon accents and a wide bold wordmark, like a resume site or personal homepage.">
+<meta name="description" content="Mark Kahley, aerospace engineering student at Texas A&amp;M. Flight simulation, finite element analysis, and rocket design and flight testing.">
 <meta property="og:title" content="Mark Kahley, Aerospace Engineering">
 <meta property="og:description" content="Flight simulation, finite element analysis, rocket design and flight testing. Texas A&amp;M Aerospace Engineering, Class of 2028.">
 <meta property="og:type" content="website">
@@ -551,52 +551,49 @@ figcaption b { color: var(--ink); font-weight: 700; margin-right: 0.3em; }
           </div>
         </div>
       </article>
-
-      <article class="project" id="turbojet">
+      <article class="project" id="wind-tunnel">
         <header class="project-head">
-          <h3>Turbojet cycle analysis</h3>
-          <p class="sub">Ideal Brayton cycle benchmarked against the Pratt &amp; Whitney F100</p>
+          <h3>Wind tunnel drag study</h3>
+          <p class="sub">Sphere, half sphere, and teardrop at matched Reynolds number, AERO 307 lab</p>
         </header>
         <div class="project-body">
           <aside class="project-aside">
             <dl class="meta-block">
-              <div><dt>Date</dt><dd>December 2025</dd></div>
-              <div><dt>Tools</dt><dd>Excel, technical report</dd></div>
+              <div><dt>Date</dt><dd>November 2026</dd></div>
+              <div><dt>Tools</dt><dd>AF1300 wind tunnel, Excel</dd></div>
             </dl>
             <table class="spec">
-              <caption>Net thrust</caption>
+              <caption>Drag coefficient, above Re ≈ 6 × 10⁴</caption>
               <tbody>
-                <tr><th scope="row">Dry</th><td class="num">61.4 kN</td></tr>
-                <tr><th scope="row">Afterburner</th><td class="num">95.3 kN</td></tr>
-                <tr class="key"><th scope="row">vs. published</th><td class="num">within ~10%</td></tr>
+                <tr><th scope="row">Sphere</th><td class="num">~1.07</td></tr>
+                <tr><th scope="row">Half sphere</th><td class="num">~1.00</td></tr>
+                <tr class="key"><th scope="row">Teardrop</th><td class="num">~0.74</td></tr>
               </tbody>
             </table>
           </aside>
           <div class="project-main">
-            <p class="lead">An ideal air-standard Brayton cycle worked stage by stage through the inlet, compressor, combustor, turbine, and nozzle, with and without afterburner, then compared to published F100 performance data.</p>
-            <div class="figs stack">
+            <p class="lead">A wind tunnel experiment I proposed to compare how drag scales with airspeed for three bodies with the same 5.0 cm frontal diameter, so shape was the only variable.</p>
+            <div class="figs">
               <figure>
-                <button class="plate" type="button" data-zoom="images/turbojet-ts.png" data-caption="T-s diagram of the cycle, with and without afterburner.">
-                  <img src="images/turbojet-ts.png" width="2000" height="1136" alt="Temperature versus entropy diagram: vertical isentropic compression and expansion, heat addition in the combustor and afterburner" loading="lazy">
+                <button class="plate photo" type="button" data-zoom="images/doe-setup.png" data-caption="Teardrop model mounted in the AF1300 test section.">
+                  <img src="images/doe-setup.png" width="601" height="396" alt="Black teardrop model on a support rod inside the wind tunnel test section" loading="lazy">
                 </button>
-                <figcaption><b>Fig. 12</b>T–s diagram. Compression and turbine expansion run vertically (isentropic); the combustor and afterburner add heat.</figcaption>
+                <figcaption><b>Fig. 12</b>Teardrop model in the AF1300 test section.</figcaption>
               </figure>
               <figure>
-                <button class="plate" type="button" data-zoom="images/turbojet-pv.png" data-caption="P-v diagram of the cycle, with and without afterburner.">
-                  <img src="images/turbojet-pv.png" width="760" height="411" alt="Pressure versus specific volume diagram: compression stages up to about 3.5 megapascals, constant-pressure combustion and afterburning, expansion through the turbine and nozzle" loading="lazy">
+                <button class="plate" type="button" data-zoom="images/doe-data.png" data-caption="Drag coefficient versus Reynolds number for the three models, with error bars.">
+                  <img src="images/doe-data.png" width="1993" height="1304" alt="Drag coefficient versus Reynolds number from about 33,000 to 117,000: the teardrop settles near 0.74, below the sphere and half sphere near 1.0" loading="lazy">
                 </button>
-                <figcaption><b>Fig. 13</b>P–v diagram. Combustion and afterburning run at constant pressure.</figcaption>
+                <figcaption><b>Fig. 13</b>Drag coefficient vs. Reynolds number.</figcaption>
               </figure>
             </div>
             <div class="prose">
-              <h4>What I did</h4>
               <ul class="points">
-                <li><strong>State calculations at every stage.</strong> Temperatures and pressures through each compressor stage, the combustor, each turbine stage, and the nozzle.</li>
-                <li><strong>Afterburner case.</strong> I added an afterburning configuration to quantify its effect on thrust, a 55% increase over the dry case.</li>
-                <li><strong>Diagrams and report.</strong> I plotted the T–s and P–v diagrams in Excel and documented the analysis in a formal technical report.</li>
+                <li><strong>Test design.</strong> 6 airspeeds from 10 to 35 m/s, 3 models, and 10 samples each: 180 drag measurements on a strain-gauge balance, reduced to C<sub>D</sub> and Re using measured room density.</li>
+                <li><strong>Result.</strong> Drag scaled linearly with V² for all three models (R² &gt; 0.99). The teardrop's gradual taper delays separation, giving a C<sub>D</sub> about 25–30% below the sphere and half sphere, which were nearly identical.</li>
+                <li><strong>Error sources.</strong> The sphere's C<sub>D</sub> came out about 2.4× the literature value, which I traced to the balance also measuring the support rod's drag. Below Re ≈ 6 × 10⁴, readings near the balance's 0.01 N resolution inflate C<sub>D</sub>. A rod-only tare run is the next step.</li>
               </ul>
-              <h4 style="margin-top:1.5rem">Result</h4>
-              <p>Predicted thrust landed within about 10% of published reference data, reasonable agreement for an air-standard model of a real engine.</p>
+              <p class="note">Lab group of four. I proposed the study, built the test matrix, analyzed the results, made the figures, and gave an individual technical briefing; the group collected the data together.</p>
             </div>
           </div>
         </div>
